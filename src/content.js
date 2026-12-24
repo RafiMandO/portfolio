@@ -10,7 +10,7 @@ export const me = {
 
   // When your CV is ready: put cv.pdf in the "public" folder
   // and change this line to  cvFile: 'cv.pdf'
-  cvFile: '',
+  cvFile: 'Ahsan-Al-Rafi-CV.pdf',
 }
 
 export const socials = [
