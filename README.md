@@ -30,7 +30,9 @@ The form sends messages through [FormSubmit](https://formsubmit.co), a free serv
 
 The first message from a new site address, or to a new email address, does not arrive. FormSubmit sends an **Activate Form** email instead. Click the link in it once and the form works from then on. Do this again if you change the email address or move to your own domain.
 
-A hidden field that only bots fill in, plus FormSubmit's own filters, keep spam down. The form says "sent" only when FormSubmit confirms it.
+A hidden field that only bots fill in, plus FormSubmit's own filters, keep spam down. The form says "sent" only when FormSubmit confirms it. If it does not, the visitor gets a link to send the same words as a normal email.
+
+The email buttons open Gmail on a computer and the mail app on a phone. See `src/mail.js`.
 
 ## Change the content
 

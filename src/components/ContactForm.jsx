@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { me } from '../content.js'
+import { mailLink } from '../mail.js'
 import { checkMessage, limits } from '../message.js'
 
 const fields = [
@@ -8,7 +9,7 @@ const fields = [
   { name: 'subject', label: 'Subject', full: true },
   { name: 'message', label: 'Message', full: true, tag: 'textarea' },
 ]
-const problem = 'The message could not be sent. Please use the email address instead.'
+const problem = 'The message could not be sent from here.'
 
 // FormSubmit emails the message to me.email. It answers with the text "true" or "false".
 async function deliver({ name, email, subject, message }) {
@@ -23,6 +24,9 @@ async function deliver({ name, email, subject, message }) {
   console.warn('FormSubmit did not accept the message:', body.message || answer.status)
   return false
 }
+
+// If sending fails, the visitor can send the same words as a normal email.
+const backup = ({ name, subject, message }) => mailLink(subject, `${message}\n\n${name}`)
 
 export default function ContactForm() {
   const [errors, setErrors] = useState({})
@@ -53,10 +57,10 @@ export default function ContactForm() {
         form.reset()
         setResult({ ok: true, text: 'Thank you. Your message was sent.' })
       } else {
-        setResult({ ok: false, text: problem })
+        setResult({ ok: false, text: problem, mail: backup(values) })
       }
     } catch {
-      setResult({ ok: false, text: 'Could not reach the mail service. Try again, or use the email address instead.' })
+      setResult({ ok: false, text: 'Could not reach the mail service.', mail: backup(values) })
     } finally {
       busy.current = false
       setSending(false)
@@ -81,7 +85,10 @@ export default function ContactForm() {
       </div>
       <div className="full send">
         <button className="btn" disabled={sending}>{sending ? 'Sending' : 'Send message'}</button>
-        <p className="result" role="status" data-ok={result?.ok}>{result?.text}</p>
+        <p className="result" role="status" data-ok={result?.ok}>
+          {result?.text}
+          {result?.mail && <> <a {...result.mail}>Send it as an email instead</a></>}
+        </p>
       </div>
     </form>
   )
