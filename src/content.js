@@ -8,9 +8,10 @@ export const me = {
   goal: 'Looking for a job or an internship',
   email: 'ahsanalrafi.bd@gmail.com',
 
-  // When your CV is ready: put cv.pdf in the "public" folder
-  // and change this line to  cvFile: 'cv.pdf'
+  // The CV button shows the page pictures in a pop-up. The PDF is for opening and downloading.
+  // All three files are in the "public" folder. Change the PDF and the pictures together.
   cvFile: 'Ahsan-Al-Rafi-CV.pdf',
+  cvPages: ['cv-1.webp', 'cv-2.webp'],
 }
 
 export const socials = [

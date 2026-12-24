@@ -209,10 +209,22 @@ button { cursor: pointer; }
 .popup-address { display: block; margin: 20px 0 8px; color: #b79bf7; font-size: clamp(19px, 5vw, 31px); font-weight: 750; letter-spacing: -.02em; line-height: 1.3; overflow-wrap: anywhere; text-underline-offset: 6px; }
 .popup-address:hover { color: #fff; }
 .popup .btn { background: #351577; }
-@media (hover: none) { .popup a.btn { display: none; } }
+@media (hover: none) { .popup:not(.cv) a.btn { display: none; } }
 .popup .note { min-height: 1.6em; margin-top: 12px; font-size: 16px; color: #cbbff0; }
 @media (prefers-reduced-motion: no-preference) { .popup[open] { animation: pop .35s var(--spring); } }
 @keyframes pop { from { transform: scale(.85) rotate(-3deg); opacity: 0; } }
+
+/* CV pop-up */
+.popup.cv { width: min(920px, 100% - 32px); max-height: none; overflow: hidden; }
+.popup.cv > div { display: flex; flex-direction: column; height: calc(100dvh - 48px); padding: 0; }
+.cv header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; padding: 16px clamp(14px, 3vw, 26px); }
+.cv h3 { font-size: clamp(26px, 5vw, 36px); }
+.cv .actions, .hero .cv .actions { gap: 8px; margin: 0; }
+.cv .btn, .hero .cv .btn { min-height: 44px; padding-inline: 16px; }
+.cv-pages { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; background: #08040f; padding: clamp(8px, 2vw, 20px); }
+.cv-pages img { display: block; width: 100%; height: auto; background: #fff; }
+.cv-pages img + img { margin-top: 14px; }
+@media (max-width: 520px) { .cv .btn, .hero .cv .btn { padding-inline: 12px; font-size: 13px; } }
 
 /* Contact form */
 .form { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; padding: clamp(18px, 2.4vw, 32px); border-radius: 26px; background: #1a0d38; }

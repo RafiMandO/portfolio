@@ -39,7 +39,7 @@ All the text and links are in `src/content.js`.
 
 | I want to | Do this |
 | --- | --- |
-| Add my CV | Put `cv.pdf` in `public`, then set `cvFile: 'cv.pdf'` in `src/content.js`. Leave your home address and phone number off it if you do not want them public. |
+| Change my CV | In `public`, replace `Ahsan-Al-Rafi-CV.pdf` and a picture of each page, `cv-1.webp` and `cv-2.webp` (1406 x 1988). List the pictures in `cvPages` in `src/content.js`. Leave your home address and phone number off it if you do not want them public. |
 | Mark a project as finished | Change `status`, and fill in `repo` and `live`. The buttons appear on their own. |
 | Remove a project's small preview or sticker | Set `demo: ''` or `sticker: ''` |
 | Add a project | Copy one block in `projects.list` |
@@ -72,7 +72,7 @@ src/demos/          the three small project previews
 src/stickers/       the sticker drawings and how they move
 src/scene/          the 3D core
 src/assets/         the cut out photo and the still picture used when 3D is not available
-public/             favicon, share picture, later your CV
+public/             favicon, share picture, your CV
 src/message.js      the contact form rules
 vercel.json         Vercel settings and security headers
 ```
