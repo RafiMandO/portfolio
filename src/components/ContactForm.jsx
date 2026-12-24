@@ -1,5 +1,4 @@
-import { useRef, useState } from 'react'
-import { me } from '../content.js'
+import { useState } from 'react'
 import { mailLink } from '../mail.js'
 import { checkMessage, limits } from '../message.js'
 
@@ -9,62 +8,39 @@ const fields = [
   { name: 'subject', label: 'Subject', full: true },
   { name: 'message', label: 'Message', full: true, tag: 'textarea' },
 ]
-const problem = 'The message could not be sent from here.'
+const LONGEST_LINK = 6000
 
-// FormSubmit emails the message to me.email. It answers with the text "true" or "false".
-async function deliver({ name, email, subject, message }) {
-  const answer = await fetch(`https://formsubmit.co/ajax/${me.email}`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-    body: JSON.stringify({ name, email, subject, message, _subject: `Portfolio: ${subject}`, _replyto: email, _template: 'table' }),
-    signal: AbortSignal.timeout(20000),
-  })
-  const body = await answer.json().catch(() => ({}))
-  if (answer.ok && String(body.success) === 'true') return true
-  console.warn('FormSubmit did not accept the message:', body.message || answer.status)
-  return false
+function start({ href, target, rel }) {
+  const link = document.createElement('a')
+  Object.assign(link, { href, target: target || '', rel: rel || '' })
+  link.click()
 }
 
-// If sending fails, the visitor can send the same words as a normal email.
-const backup = ({ name, subject, message }) => mailLink(subject, `${message}\n\n${name}`)
-
+// The form writes the email. The visitor sends it from their own mailbox.
 export default function ContactForm() {
   const [errors, setErrors] = useState({})
   const [result, setResult] = useState(null)
-  const [sending, setSending] = useState(false)
-  const busy = useRef(false)
 
-  function show(form, found) {
-    setErrors(found)
-    form.elements[Object.keys(found)[0]]?.focus()
-  }
-
-  async function send(e) {
+  function send(e) {
     e.preventDefault()
-    if (busy.current) return
     const form = e.currentTarget
-    const data = Object.fromEntries(new FormData(form))
-    const { values, errors: found, bot } = checkMessage(data)
+    const { values, errors: found } = checkMessage(Object.fromEntries(new FormData(form)))
+    setErrors(found)
     setResult(null)
-    show(form, found)
-    if (Object.keys(found).length) return
-    if (bot) return setResult({ ok: false, text: problem })
+    const first = Object.keys(found)[0]
+    if (first) return form.elements[first].focus()
 
-    busy.current = true
-    setSending(true)
-    try {
-      if (await deliver(values)) {
-        form.reset()
-        setResult({ ok: true, text: 'Thank you. Your message was sent.' })
-      } else {
-        setResult({ ok: false, text: problem, mail: backup(values) })
-      }
-    } catch {
-      setResult({ ok: false, text: 'Could not reach the mail service.', mail: backup(values) })
-    } finally {
-      busy.current = false
-      setSending(false)
+    const body = `${values.message}\n\n${values.name}\n${values.email}`
+    let mail = mailLink(values.subject, body)
+    let text = 'Your email is ready. Press Send there to finish.'
+    if (mail.href.length > LONGEST_LINK) {
+      // Mail links have a length limit, so a very long message is copied instead.
+      navigator.clipboard?.writeText(body).catch(() => {})
+      mail = mailLink(values.subject)
+      text = 'Your message is long, so it was copied. Paste it into the email, then press Send.'
     }
+    start(mail)
+    setResult({ text, mail })
   }
 
   return (
@@ -79,15 +55,10 @@ export default function ContactForm() {
           {errors[name] && <p className="error" id={`contact-${name}-error`}>{errors[name]}</p>}
         </div>
       ))}
-      <div className="trap" aria-hidden="true">
-        <label htmlFor="contact-fax">Leave this empty</label>
-        <input id="contact-fax" name="fax" tabIndex="-1" autoComplete="off" />
-      </div>
       <div className="full send">
-        <button className="btn" disabled={sending}>{sending ? 'Sending' : 'Send message'}</button>
-        <p className="result" role="status" data-ok={result?.ok}>
-          {result?.text}
-          {result?.mail && <> <a {...result.mail}>Send it as an email instead</a></>}
+        <button className="btn">Send message</button>
+        <p className="result" role="status">
+          {result && <>{result.text} <a {...result.mail}>Open it again</a></>}
         </p>
       </div>
     </form>

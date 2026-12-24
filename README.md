@@ -24,15 +24,14 @@ npm run dev
 
 Every push to `main` updates the live site.
 
-## Contact form
+## Email and the contact form
 
-The form sends messages through [FormSubmit](https://formsubmit.co), a free service that emails them to the address in `me.email` in `src/content.js`. It needs no account, key or database. FormSubmit keeps a copy of each message for 30 days.
+There is no backend, account or key to look after. Everything uses the visitor's own email:
 
-The first message from a new site address, or to a new email address, does not arrive. FormSubmit sends an **Activate Form** email instead. Click the link in it once and the form works from then on. Do this again if you change the email address or move to your own domain.
+- The Email buttons show a pop-up with your address. Pressing the address opens Gmail on a computer, or the mail app on a phone.
+- The contact form opens an email to you with the subject, message, name and email address filled in. The visitor presses Send there.
 
-A hidden field that only bots fill in, plus FormSubmit's own filters, keep spam down. The form says "sent" only when FormSubmit confirms it. If it does not, the visitor gets a link to send the same words as a normal email.
-
-The email buttons open Gmail on a computer and the mail app on a phone. See `src/mail.js`.
+Your address is `me.email` in `src/content.js`. The links are made in `src/mail.js`.
 
 ## Change the content
 

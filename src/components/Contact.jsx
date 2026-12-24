@@ -1,15 +1,15 @@
 import { useState } from 'react'
 import { contact, me, socials } from '../content.js'
-import { mailLink } from '../mail.js'
 import Sticker from '../stickers/Sticker.jsx'
 import ContactForm from './ContactForm.jsx'
 import CvButton from './CvButton.jsx'
+import EmailDialog from './EmailDialog.jsx'
 import Icon from './Icon.jsx'
 import Roll from './Roll.jsx'
 
 export default function Contact() {
   const [note, setNote] = useState('')
-  const mail = mailLink(contact.mailSubject)
+  const [asking, setAsking] = useState(false)
 
   async function copy() {
     try {
@@ -34,7 +34,7 @@ export default function Contact() {
             <p>{contact.text}</p>
             <p className="address">{me.email}</p>
             <div className="actions">
-              <a className="btn" {...mail}>Write an email</a>
+              <button className="btn" onClick={() => setAsking(true)}>Write an email</button>
               <button className="btn ghost" onClick={copy}>Copy address</button>
               <CvButton />
             </div>
@@ -43,7 +43,7 @@ export default function Contact() {
           <ContactForm />
         </div>
         <ul className="socials">
-          <li><a {...mail} aria-label={`Email ${me.name}`}><Icon name="email" /><Roll>Email</Roll></a></li>
+          <li><button onClick={() => setAsking(true)} aria-haspopup="dialog"><Icon name="email" /><Roll>Email</Roll></button></li>
           {socials.map((s) => (
             <li key={s.name}>
               <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={`${me.name} on ${s.name}, opens in a new tab`}>
@@ -52,6 +52,7 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        <EmailDialog open={asking} onClose={() => setAsking(false)} />
         <footer>
           <p>{me.name}, {me.location}</p>
           <a href="#top">Back to top</a>

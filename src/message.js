@@ -21,6 +21,5 @@ export function checkMessage(input) {
   for (const field in limits) {
     if (values[field].length > limits[field]) errors[field] = `Please keep this under ${limits[field]} characters.`
   }
-  // People never see the "fax" field, so only bots fill it in.
-  return { values, errors, bot: Boolean(data.fax) }
+  return { values, errors }
 }
