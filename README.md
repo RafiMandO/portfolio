@@ -1,6 +1,6 @@
 # Ahsan Al Rafi portfolio
 
-React, Vite and three.js. One small server function sends the contact form. There is no database.
+React, Vite and three.js. There is no server or database to look after.
 
 ## Run it on your computer
 
@@ -20,25 +20,17 @@ npm run dev
 
 1. Push this folder to a GitHub repository.
 2. In Vercel choose **Add New > Project** and import the repository. The settings are read from `vercel.json` (Vite, `npm run build`, `dist`).
-3. Under **Environment Variables** add the values from the table below, then press **Deploy**.
+3. Press **Deploy**. No environment variables are needed.
 
-Every push to `main` updates the live site. If you change an environment variable later, redeploy once so the site picks it up.
+Every push to `main` updates the live site.
 
 ## Contact form
 
-`api/contact.js` is a Vercel Function. It checks each message on the server and sends it through [Resend](https://resend.com). There is no database: messages only go to your inbox, and pressing Reply answers the visitor.
+The form sends messages through [FormSubmit](https://formsubmit.co), a free service that emails them to the address in `me.email` in `src/content.js`. It needs no account, key or database. FormSubmit keeps a copy of each message for 30 days.
 
-| Variable | Needed | What it is |
-| --- | --- | --- |
-| `RESEND_API_KEY` | Yes | From https://resend.com/api-keys, with **Sending access** only |
-| `CONTACT_TO_EMAIL` | Yes | Where messages arrive. Until you verify a domain in Resend, this must be the address you signed up to Resend with |
-| `CONTACT_FROM_EMAIL` | No | A sender on a domain verified in Resend, such as `Portfolio <hello@your-domain.com>` |
+The first message from a new site address, or to a new email address, does not arrive. FormSubmit sends an **Activate Form** email instead. Click the link in it once and the form works from then on. Do this again if you change the email address or move to your own domain.
 
-Keep the key only in Vercel. Never put it in the code or in a chat.
-
-Spam protection: a hidden field that only bots fill in, a check that the message comes from this website, length limits, and 5 messages per visitor every 10 minutes. That count is kept separately by each running copy of the function, so also add a rule in Vercel, which the free plan includes: **Firewall > Configure > New Rule**, If **Request Path** equals `/api/contact`, Then **Rate Limit**, 600 seconds, 5 requests, key **IP**. Save, then **Review Changes > Publish**.
-
-To try the form on your computer, copy `.env.example` to `.env.local`, fill it in and run `npx vercel dev`. With `npm run dev` the page works but the form cannot send.
+A hidden field that only bots fill in, plus FormSubmit's own filters, keep spam down. The form says "sent" only when FormSubmit confirms it.
 
 ## Change the content
 
@@ -80,8 +72,6 @@ src/stickers/       the sticker drawings and how they move
 src/scene/          the 3D core
 src/assets/         the cut out photo and the still picture used when 3D is not available
 public/             favicon, share picture, later your CV
-api/contact.js      sends the contact form
-shared/message.js   the form rules, used by the page and the server
+src/message.js      the contact form rules
 vercel.json         Vercel settings and security headers
-.env.example        the settings the form needs
 ```

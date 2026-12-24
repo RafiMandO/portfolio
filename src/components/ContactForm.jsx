@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
-import { checkMessage, limits } from '../../shared/message.js'
+import { me } from '../content.js'
+import { checkMessage, limits } from '../message.js'
 
 const fields = [
   { name: 'name', label: 'Your name', autoComplete: 'name' },
@@ -7,14 +8,27 @@ const fields = [
   { name: 'subject', label: 'Subject', full: true },
   { name: 'message', label: 'Message', full: true, tag: 'textarea' },
 ]
-const newId = () => crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`
+const problem = 'The message could not be sent. Please use the email address instead.'
+
+// FormSubmit emails the message to me.email. It answers with the text "true" or "false".
+async function deliver({ name, email, subject, message }) {
+  const answer = await fetch(`https://formsubmit.co/ajax/${me.email}`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+    body: JSON.stringify({ name, email, subject, message, _subject: `Portfolio: ${subject}`, _replyto: email, _template: 'table' }),
+    signal: AbortSignal.timeout(20000),
+  })
+  const body = await answer.json().catch(() => ({}))
+  if (answer.ok && String(body.success) === 'true') return true
+  console.warn('FormSubmit did not accept the message:', body.message || answer.status)
+  return false
+}
 
 export default function ContactForm() {
   const [errors, setErrors] = useState({})
   const [result, setResult] = useState(null)
   const [sending, setSending] = useState(false)
   const busy = useRef(false)
-  const last = useRef({ text: '', id: '' })
 
   function show(form, found) {
     setErrors(found)
@@ -26,34 +40,23 @@ export default function ContactForm() {
     if (busy.current) return
     const form = e.currentTarget
     const data = Object.fromEntries(new FormData(form))
-    const found = checkMessage(data).errors
+    const { values, errors: found, bot } = checkMessage(data)
     setResult(null)
     show(form, found)
     if (Object.keys(found).length) return
-
-    // Trying the same message again keeps its id, so it can never arrive twice.
-    const text = JSON.stringify(data)
-    if (last.current.text !== text) last.current = { text, id: newId() }
+    if (bot) return setResult({ ok: false, text: problem })
 
     busy.current = true
     setSending(true)
     try {
-      const answer = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ ...data, id: last.current.id }),
-        signal: AbortSignal.timeout(20000),
-      })
-      const body = await answer.json().catch(() => ({}))
-      if (answer.ok && body.ok) {
+      if (await deliver(values)) {
         form.reset()
         setResult({ ok: true, text: 'Thank you. Your message was sent.' })
       } else {
-        if (body.fields) show(form, body.fields)
-        setResult({ ok: false, text: body.error || 'The message could not be sent. Please use the email address instead.' })
+        setResult({ ok: false, text: problem })
       }
     } catch {
-      setResult({ ok: false, text: 'Could not reach the server. Check your connection and try again.' })
+      setResult({ ok: false, text: 'Could not reach the mail service. Try again, or use the email address instead.' })
     } finally {
       busy.current = false
       setSending(false)

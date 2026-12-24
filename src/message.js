@@ -1,4 +1,4 @@
-// The rules for a contact message. The form and the server both use them.
+// The rules for a contact message.
 export const limits = { name: 80, email: 254, subject: 120, message: 4000 }
 
 const EMAIL = /^[^\s@<>(),;:"[\]\\]+@[a-z0-9](?:[a-z0-9-]*[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)*\.[a-z]{2,}$/i
@@ -12,7 +12,6 @@ export function checkMessage(input) {
     email: oneLine(data.email),
     subject: oneLine(data.subject),
     message: manyLines(data.message),
-    id: /^[\w-]{8,64}$/.test(data.id) ? data.id : '',
   }
   const errors = {}
   if (!values.name) errors.name = 'Please enter your name.'
