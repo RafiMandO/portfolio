@@ -1,8 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import poster from '../assets/core.webp'
 
-// The fixed 3D scene behind the page. A still picture shows until it is ready,
-// and stays if the browser has no WebGL.
+// The fixed 3D balloons behind the page. Without WebGL the page simply stays black.
 export default function Backdrop() {
   const canvas = useRef(null)
   const [ready, setReady] = useState(false)
@@ -10,23 +8,18 @@ export default function Backdrop() {
   useEffect(() => {
     let scene
     let gone = false
-    import('../scene/core.js')
-      .then(({ createCore }) => {
+    import('../scene/balloons.js')
+      .then(({ createBalloons }) => {
         if (gone) return
-        scene = createCore(canvas.current)
+        scene = createBalloons(canvas.current)
         setReady(true)
       })
-      .catch((error) => console.info('3D scene is off, showing the still picture:', error.message))
+      .catch((error) => console.info('3D is off:', error.message))
     return () => {
       gone = true
       scene?.dispose()
     }
   }, [])
 
-  return (
-    <div className="backdrop" aria-hidden="true">
-      {!ready && <img src={poster} alt="" />}
-      <canvas ref={canvas} data-ready={ready} />
-    </div>
-  )
+  return <div className="backdrop" aria-hidden="true"><canvas ref={canvas} data-ready={ready} /></div>
 }

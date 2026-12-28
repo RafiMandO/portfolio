@@ -2,8 +2,8 @@ import Backdrop from './components/Backdrop.jsx'
 import Intro from './components/Intro.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
-import Statement from './components/Statement.jsx'
-import StickerWall from './components/StickerWall.jsx'
+import About from './components/About.jsx'
+import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
 import Education from './components/Education.jsx'
 import Contact from './components/Contact.jsx'
@@ -17,8 +17,8 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
-        <Statement />
-        <StickerWall />
+        <About />
+        <Skills />
         <Projects />
         <Education />
         <Contact />

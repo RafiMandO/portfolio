@@ -1,14 +1,14 @@
 import { useState } from 'react'
 import { contact, me, socials } from '../content.js'
-import Sticker from '../stickers/Sticker.jsx'
 import { useProgress } from '../useProgress.js'
+import Wordmark from './Wordmark.jsx'
 import ContactForm from './ContactForm.jsx'
 import CvButton from './CvButton.jsx'
 import EmailDialog from './EmailDialog.jsx'
 import Icon from './Icon.jsx'
 import Roll from './Roll.jsx'
 
-// The page ends on big letters that rise one by one while the rickshaw drives over them.
+// The page ends on big letters that rise one by one.
 export default function Contact() {
   const end = useProgress(1, 0.96)
   const [note, setNote] = useState('')
@@ -51,8 +51,7 @@ export default function Contact() {
           ))}
         </ul>
         <div className="big" ref={end} aria-hidden="true">
-          <Sticker id="rickshaw" />
-          <p>{[...contact.big].map((c, i) => <span key={i} style={{ '--i': i }}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
+          <Wordmark>{contact.big}</Wordmark>
         </div>
         <EmailDialog open={asking} onClose={() => setAsking(false)} />
         <footer>

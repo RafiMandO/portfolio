@@ -41,15 +41,13 @@ All the text and links are in `src/content.js`.
 | --- | --- |
 | Change my CV | In `public`, replace `Ahsan-Al-Rafi-CV.pdf` and a picture of each page, `cv-1.webp` and `cv-2.webp` (1406 x 1988). List the pictures in `cvPages` in `src/content.js`. Leave your home address and phone number off it if you do not want them public. |
 | Mark a project as finished | Change `status`, and fill in `repo` and `live`. The buttons appear on their own. |
-| Remove a project's small preview or sticker | Set `demo: ''` or `sticker: ''` |
+| Remove a project's small preview | Set `demo: ''` |
 | Add a project | Copy one block in `projects.list` |
 | Change skills, education or links | Edit those lists |
-| Change my photo | Replace `src/assets/me-color.webp` and `me-print.webp` (both 1056 x 1227, background cut out, same position in both) |
-| Change the stickers on the laptop | Edit `skills.wall`. Each one is a drawing name and a label |
-| Draw a new sticker | Add it to `src/stickers/art.jsx`, in a 100 x 100 box. The white edge is added for you |
-| Change the big sentence | Edit `about`. A word in [brackets] becomes a small sticker |
-| Change colors | Top of `src/styles.css`. The 3D colors are in `src/scene/parts.js` |
-| Change how the 3D core moves | `src/scene/keyframes.js`, one line per section |
+| Change my photo | Replace `src/assets/me.webp` (1056 x 1227, background cut out) |
+| Change the 3D signs or where they float | Edit `src/scene/shapes.js` and `src/scene/balloons.js` |
+| Change the big sentence | Edit `about` |
+| Change colors | Top of `src/styles.css`. The 3D colors are in `src/scene/balloons.js` |
 
 Save the change, then:
 
@@ -69,8 +67,7 @@ In Vercel open the project's **Settings > Domains**, add the domain and follow t
 src/content.js      all text and links
 src/components/     one file per page section
 src/demos/          the three small project previews
-src/stickers/       the sticker drawings and how they move
-src/scene/          the 3D core
+src/scene/          the 3D code signs
 src/assets/         the cut out photo and the still picture used when 3D is not available
 public/             favicon, share picture, your CV
 src/message.js      the contact form rules

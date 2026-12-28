@@ -20,20 +20,11 @@ export const socials = [
   { name: 'Instagram', icon: 'instagram', url: 'https://www.instagram.com/a_rafi.exe/' },
 ]
 
-// Words in [brackets] become small stickers. The names are listed in src/stickers/art.jsx
 export const about =
-  "I'm a CSE student [cap] at AIUB in Dhaka. [rickshaw] I write Python [python] and C# [csharp] first, then C++, Java [java] and PHP, with SQL databases [sqlserver] behind them. This semester break I plan to build three projects: an expense tracker, [coin] a library manager [book] and an event booking site. [ticket]"
+  "I'm a CSE student at AIUB in Dhaka. I write Python and C# first, then C++, Java and PHP, with SQL databases behind them. This semester break I plan to build three projects: an expense tracker, a library manager and an event booking site."
 
 export const skills = {
   heading: 'What I work with',
-  hint: 'Hover the stickers. Drag them around too.',
-  hintTouch: 'Tap a sticker.',
-  // One sticker each on the laptop, left to right.
-  wall: [
-    ['python', 'Python'], ['html', 'HTML'], ['mysql', 'MySQL'], ['csharp', 'C#'], ['figma', 'Figma'], ['git', 'Git'],
-    ['js', 'JavaScript'], ['java', 'Java'], ['vscode', 'VS Code'], ['json', 'JSON'], ['cpp', 'C++'], ['sqlserver', 'SQL Server'],
-    ['gitbash', 'Git Bash'], ['css', 'CSS'], ['php', 'PHP'], ['blocks', 'Code::Blocks'], ['vstudio', 'Visual Studio'], ['pad', 'Gaming'],
-  ],
   groups: [
     { name: 'Languages', items: ['Python', 'C#', 'C++', 'Java'] },
     { name: 'Web', items: ['HTML', 'CSS', 'JavaScript', 'JSON'] },
@@ -55,7 +46,7 @@ export const projects = {
       stack: ['Python'],
       text: 'Write down what you spend, sort it by category and see where the month went.',
       plan: ['Add and remove expenses', 'Totals by category', 'Monthly summary'],
-      demo: 'expenses', sticker: 'coin', repo: '', live: '',
+      demo: 'expenses', repo: '', live: '',
     },
     {
       name: 'Library manager',
@@ -63,7 +54,7 @@ export const projects = {
       stack: ['C#', 'SQL Server'],
       text: 'A desktop app for a small library: find a book, lend it and know who still has it.',
       plan: ['Search the catalogue', 'Lend and return books', 'Records kept in SQL Server'],
-      demo: 'library', sticker: 'book', repo: '', live: '',
+      demo: 'library', repo: '', live: '',
     },
     {
       name: 'Event booking site',
@@ -71,15 +62,19 @@ export const projects = {
       stack: ['PHP', 'MySQL'],
       text: 'Pick an event, choose your seats and book them, with no seat sold twice.',
       plan: ['Seat map', 'Booking with a running total', 'Seats and bookings stored in MySQL'],
-      demo: 'seats', sticker: 'ticket', repo: '', live: '',
+      demo: 'seats', repo: '', live: '',
     },
   ],
 }
 
 export const education = {
   heading: 'Class of 2027',
-  text: 'Computer Science and Engineering at American International University-Bangladesh. I am in my 9th semester.',
-  card: { school: 'AIUB', field: 'Computer Science and Engineering', rows: [['Now', '9th semester'], ['Graduating', '2027'], ['Based in', 'Dhaka']] },
+  rows: [
+    ['Degree', 'BSc in Computer Science and Engineering'],
+    ['University', 'American International University-Bangladesh (AIUB)'],
+    ['Now', '9th semester'],
+    ['Graduating', '2027'],
+  ],
 }
 
 export const contact = {

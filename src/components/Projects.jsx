@@ -2,7 +2,6 @@ import { projects } from '../content.js'
 import Expenses from '../demos/Expenses.jsx'
 import Library from '../demos/Library.jsx'
 import Seats from '../demos/Seats.jsx'
-import Sticker from '../stickers/Sticker.jsx'
 import { useProgress } from '../useProgress.js'
 import Rise from './Rise.jsx'
 import SpreadWord from './SpreadWord.jsx'
@@ -35,7 +34,6 @@ function Project({ project }) {
               <Demo />
               <p className="sample">Concept preview with sample data</p>
             </div>
-            {project.sticker && <Sticker id={project.sticker} drag />}
           </div>
         </div>
       )}

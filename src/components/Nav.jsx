@@ -27,13 +27,9 @@ export default function Nav() {
     document.documentElement.classList.toggle('locked', open)
     if (!open) return
     const onKey = (e) => e.key === 'Escape' && setOpen(false)
-    const wide = matchMedia('(min-width: 801px)')
-    const close = () => setOpen(false)
     addEventListener('keydown', onKey)
-    wide.addEventListener('change', close)
     return () => {
       removeEventListener('keydown', onKey)
-      wide.removeEventListener('change', close)
     }
   }, [open])
 
