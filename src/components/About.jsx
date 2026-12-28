@@ -14,7 +14,7 @@ export default function About() {
           <p>{about}</p>
         </div>
         <div className="poster">
-          <p aria-hidden="true">{me.goal}</p>
+          <p>{me.poster}</p>
           <Portrait />
         </div>
       </div>

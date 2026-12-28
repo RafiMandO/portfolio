@@ -5,7 +5,8 @@ export const me = {
   name: 'Ahsan Al Rafi',
   title: 'CSE undergrad who builds software',
   location: 'Dhaka, Bangladesh',
-  goal: 'Looking for a job or an internship',
+  goal: 'Open to jobs and internships',
+  poster: 'Press start to hire me', // the big line next to the photo
   email: 'ahsanalrafi.bd@gmail.com',
 
   // The CV button shows the page pictures in a pop-up. The PDF is for opening and downloading.
@@ -80,5 +81,5 @@ export const education = {
 export const contact = {
   mailSubject: 'Hello from your portfolio',
   big: 'Hire me',
-  text: 'I am looking for a job or an internship in software development. Email is the best way to reach me.',
+  text: 'Got a job or an internship in software? My inbox is open.',
 }
