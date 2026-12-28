@@ -6,6 +6,7 @@ import About from './components/About.jsx'
 import Skills from './components/Skills.jsx'
 import Projects from './components/Projects.jsx'
 import Education from './components/Education.jsx'
+import Win from './components/Win.jsx'
 import Contact from './components/Contact.jsx'
 
 export default function App() {
@@ -21,6 +22,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Education />
+        <Win />
         <Contact />
       </main>
     </>

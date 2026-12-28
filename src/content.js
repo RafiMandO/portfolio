@@ -100,6 +100,19 @@ export const education = {
   ],
 }
 
+// The gaming result. Add more rows such as ['Tournament', '...'] and they appear on their own.
+export const win = {
+  heading: 'Second place',
+  text: 'I played in a Valorant tournament and finished 2nd. One step left to climb.',
+  rows: [
+    ['Game', 'Valorant'],
+    ['Result', '2nd place'],
+  ],
+  name: 'Ahsan Al Rafi',
+  next: 'Next time',
+  post: 'https://www.instagram.com/p/DcY1g8UlIDP/',
+}
+
 export const contact = {
   mailSubject: 'Hello from your portfolio',
   big: 'Hire me',

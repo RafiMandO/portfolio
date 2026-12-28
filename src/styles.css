@@ -58,7 +58,7 @@ button { cursor: pointer; }
 .menu:hover { background: var(--button); }
 .nav nav { position: fixed; inset: 0; height: 100dvh; padding: 84px var(--gutter) 24px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--button); clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path .6s cubic-bezier(.7, 0, .2, 1), visibility .6s; }
 .nav[data-open='true'] nav { visibility: visible; clip-path: inset(0); }
-.nav nav a { align-self: flex-start; font: 900 min(17svh, 21vw)/.82 var(--display); font-stretch: 66%; letter-spacing: -.02em; text-transform: uppercase; }
+.nav nav a { align-self: flex-start; font: 900 min(14.4svh, 21vw)/.82 var(--display); font-stretch: 66%; letter-spacing: -.02em; text-transform: uppercase; }
 .roll { display: block; overflow: hidden; }
 .roll span { display: block; position: relative; transition: transform .4s cubic-bezier(.6, 0, .2, 1); }
 .roll span::after { content: attr(data-text) / ''; position: absolute; left: 0; top: 100%; color: #000; }
@@ -200,6 +200,30 @@ button { cursor: pointer; }
 .education dt { color: var(--soft); }
 .education dd { font-size: clamp(20px, 2vw, 32px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
 
+/* Gaming: a podium that rises, with the second step lit */
+.win { padding-block: 60px 0; background: #000; }
+.win h2 { font: 900 16.4vw/.8 var(--display); font-stretch: 68%; letter-spacing: -.02em; text-transform: uppercase; }
+.told { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; align-items: end; gap: 24px clamp(26px, 4vw, 80px); margin-top: 34px; }
+.told p { max-width: 26em; font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.25; }
+.told dl { display: flex; flex-wrap: wrap; gap: 16px 48px; }
+.told dt { color: var(--soft); }
+.told dd { font-size: 20px; font-weight: 600; }
+.podium { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: end; height: min(78svh, 60vw); margin-top: 30px; padding-inline: var(--gutter); overflow: clip; }
+.step { display: flex; flex-direction: column; justify-content: space-between; padding: clamp(10px, 1.4vw, 26px); border-radius: 10px 10px 0 0; background: #0f0a1b; color: #3d3058; transform: translateY(calc((1 - var(--p, 1)) * var(--far))); }
+.step b { font: 900 min(27vw, 42svh)/.74 var(--display); font-stretch: 66%; }
+.step span { font-size: clamp(14px, 1.7vw, 28px); font-weight: 600; line-height: 1.15; color: #b3a6cc; }
+.first { height: 94%; --far: 60%; }
+.second { height: 74%; --far: 110%; z-index: 1; background: var(--violet); color: #0c0618; }
+.second span { color: #0c0618; }
+.third { height: 52%; --far: 40%; }
+.aim { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .podium { cursor: none; }
+  .podium:hover .aim { display: block; }
+  .aim { --l: #fff; position: absolute; z-index: 2; left: -22px; top: -22px; width: 44px; height: 44px; pointer-events: none; background: linear-gradient(var(--l) 0 0) 50% 0 / 3px 14px, linear-gradient(var(--l) 0 0) 50% 100% / 3px 14px, linear-gradient(var(--l) 0 0) 0 50% / 14px 3px, linear-gradient(var(--l) 0 0) 100% 50% / 14px 3px; background-repeat: no-repeat; filter: drop-shadow(0 0 1px #000); transition: scale .15s; }
+  .podium:active .aim { scale: .65; }
+}
+
 /* Contact and footer */
 .contact { padding-top: 84px; }
 .row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 34px clamp(30px, 6vw, 110px); }
@@ -280,6 +304,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
   .row, .rows-big .wrap { grid-template-columns: minmax(0, 1fr); }
   .rows-big { margin-top: 26px; }
   .education dl div { grid-template-columns: minmax(0, 1fr); }
+  .told { grid-template-columns: minmax(0, 1fr); justify-items: start; }
+  .win h2 { font-size: 15.2vw; }
+  .podium { height: 96vw; }
 }
 
 @media (max-width: 520px) {
@@ -296,5 +323,5 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; }
-  .panel, .rise > span, .big .wordmark > span { transform: none !important; }
+  .step, .panel, .rise > span, .big .wordmark > span { transform: none !important; }
 }
