@@ -34,6 +34,28 @@ export const skills = {
   ],
 }
 
+// The finished project shown first. Each screen is a picture from src/assets/cafe/,
+// taken from the real app; tab is the button that shows it.
+export const featured = {
+  name: 'Cafe Management System',
+  status: 'On GitHub',
+  stack: ['PHP', 'MySQL'],
+  text: 'A web app for running a cafe. Customers, managers and admins each log in to their own dashboard, and every order updates the stock.',
+  points: [
+    'Customers order dine-in or takeaway and leave reviews',
+    'Managers edit the menu, stock and order status',
+    'Admins manage accounts and see the best sellers',
+  ],
+  screens: [
+    { tab: 'Customer', file: 'customer.webp', alt: 'Customer dashboard: the cafe menu with prices and Add to cart buttons' },
+    { tab: 'Manager', file: 'manager.webp', alt: 'Manager dashboard: menu items, open orders, revenue and forms to edit each item' },
+    { tab: 'Admin', file: 'admin.webp', alt: 'Admin dashboard: user counts, revenue, a form to add a manager and the account list' },
+  ],
+  note: 'Real screens from the app, with sample data',
+  repo: 'https://github.com/RafiMandO/Cafe_Management_System',
+  live: '',
+}
+
 // status is shown as a label. When a project is finished, set status to 'Finished'
 // and fill in repo and live: the buttons appear on their own.
 // demo picks the small preview: 'expenses', 'library', 'seats' or '' for none.

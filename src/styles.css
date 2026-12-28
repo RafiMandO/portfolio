@@ -139,6 +139,24 @@ button { cursor: pointer; }
 .project:nth-of-type(2) .panel { transform-origin: 0 0; }
 @media (min-width: 1001px) { .project:nth-of-type(2) .info { order: 2; } }
 
+/* The finished project: words on top, its real screens below at full width */
+.featured { --panel: #4c1fa8; margin-bottom: clamp(56px, 7vw, 110px); }
+.featured .info { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; gap: 24px clamp(26px, 4vw, 80px); margin-bottom: 36px; }
+.featured h3 { margin-top: 10px; font-size: clamp(42px, 6.6vw, 124px); }
+.featured .status { color: #b79bf7; font-weight: 600; }
+.featured .info p { font-size: 18px; }
+.featured .panel { padding: clamp(12px, 3vw, 56px); transform-origin: 50% 0; }
+/* keeps the tabs and the whole picture on one screen */
+.featured .panel > * { max-width: max(520px, calc((100svh - 270px) * 1.6)); margin-inline: auto; }
+.tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.tabs button { min-height: 44px; padding: 0 20px; border: 1px solid #a98df0; border-radius: 99px; background: transparent; color: #fff; font-weight: 600; transition: background .2s, color .2s; }
+.tabs button:hover { background: #351577; }
+.tabs button[aria-pressed='true'] { background: var(--paper); border-color: var(--paper); color: #0c0618; }
+.shots { display: grid; overflow: hidden; border-radius: 12px; background: #f7f1e8; }
+.shots img { grid-area: 1 / 1; display: block; width: 100%; height: auto; opacity: 0; transition: opacity .35s; }
+.shots img[data-on='true'] { opacity: 1; }
+.featured .note { margin-top: 14px; color: #e4dafc; font-size: 14px; }
+
 /* Small working previews */
 .demo { background: #0b0813; font-size: 15px; line-height: 1.4; display: flex; flex-direction: column; }
 .demo > div { flex: 1; }
@@ -237,6 +255,7 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
 
 @media (max-width: 1000px) {
   .project, .project:nth-of-type(2) { grid-template-columns: minmax(0, 1fr); gap: 26px; padding-block: 24px; }
+  .featured .info { grid-template-columns: minmax(0, 1fr); }
 }
 
 @media (max-width: 800px), (max-aspect-ratio: 1) {
@@ -270,6 +289,8 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
   .grid { gap: 5px; }
   .grid button { font-size: 14px; }
   .panel { padding: 12px; }
+  .tabs { gap: 6px; }
+  .tabs button { flex: 1; padding: 0 8px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
