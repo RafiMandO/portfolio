@@ -1,14 +1,18 @@
 import { skills } from '../content.js'
 import Sticker from '../stickers/Sticker.jsx'
 import { useProgress } from '../useProgress.js'
+import { useZoom } from '../useZoom.js'
 
 // Small fixed offsets, so the stickers look placed by hand.
 const nudge = [[2, -6, -9], [-3, 7, 7], [4, -3, -5], [-2, 5, 11], [3, -7, -12], [-4, 4, 6], [-3, 5, 10], [4, -6, -7]]
 
+// On a computer the sticker wall first fills the screen, then shrinks into a laptop lid.
+// On a phone the lid opens instead.
 export default function StickerWall() {
+  const zoom = useZoom()
   const ref = useProgress(1, 1)
   return (
-    <section id="skills" className="skills" data-scene="skills">
+    <section id="skills" className="skills" data-scene="skills" ref={zoom}>
       <div className="wrap">
         <div className="head">
           <h2>{skills.heading}</h2>

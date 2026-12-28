@@ -1,13 +1,16 @@
 import { useState } from 'react'
 import { contact, me, socials } from '../content.js'
 import Sticker from '../stickers/Sticker.jsx'
+import { useProgress } from '../useProgress.js'
 import ContactForm from './ContactForm.jsx'
 import CvButton from './CvButton.jsx'
 import EmailDialog from './EmailDialog.jsx'
 import Icon from './Icon.jsx'
 import Roll from './Roll.jsx'
 
+// The page ends on big letters that rise one by one while the rickshaw drives over them.
 export default function Contact() {
+  const end = useProgress(1, 0.96)
   const [note, setNote] = useState('')
   const [asking, setAsking] = useState(false)
 
@@ -23,15 +26,10 @@ export default function Contact() {
   return (
     <section id="contact" className="contact" data-scene="contact">
       <div className="wrap">
-        <div className="big">
-          <h2 aria-label={contact.big}>
-            {[...contact.big].map((c, i) => <span key={i} aria-hidden="true">{c === ' ' ? '\u00a0' : c}</span>)}
-          </h2>
-          <Sticker id="rickshaw" drag />
-        </div>
+        <h2 className="sr">Contact</h2>
         <div className="row">
           <div>
-            <p>{contact.text}</p>
+            <p className="pitch">{contact.text}</p>
             <p className="address">{me.email}</p>
             <div className="actions">
               <button className="btn" onClick={() => setAsking(true)}>Write an email</button>
@@ -52,6 +50,10 @@ export default function Contact() {
             </li>
           ))}
         </ul>
+        <div className="big" ref={end} aria-hidden="true">
+          <Sticker id="rickshaw" />
+          <p>{[...contact.big].map((c, i) => <span key={i} style={{ '--i': i }}>{c === ' ' ? '\u00a0' : c}</span>)}</p>
+        </div>
         <EmailDialog open={asking} onClose={() => setAsking(false)} />
         <footer>
           <p>{me.name}, {me.location}</p>

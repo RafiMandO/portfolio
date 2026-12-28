@@ -1,4 +1,5 @@
 import Backdrop from './components/Backdrop.jsx'
+import Intro from './components/Intro.jsx'
 import Nav from './components/Nav.jsx'
 import Hero from './components/Hero.jsx'
 import Statement from './components/Statement.jsx'
@@ -11,6 +12,7 @@ export default function App() {
   return (
     <>
       <a className="skip" href="#about">Skip to content</a>
+      <Intro />
       <Backdrop />
       <Nav />
       <main>

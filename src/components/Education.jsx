@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import { education, me } from '../content.js'
 import Sticker from '../stickers/Sticker.jsx'
+import Rise from './Rise.jsx'
 
 // The card turns towards the mouse and its foil moves with it.
 export default function Education() {
@@ -20,7 +21,7 @@ export default function Education() {
     <section id="education" className="education" data-scene="education">
       <div className="wrap">
         <div>
-          <h2>{education.heading}</h2>
+          <h2><Rise>{education.heading}</Rise></h2>
           <p>{education.text}</p>
         </div>
         <div className="stage" onPointerMove={tilt} onPointerLeave={rest}>

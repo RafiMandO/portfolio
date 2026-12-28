@@ -4,6 +4,7 @@ import color from '../assets/me-color.webp'
 import print from '../assets/me-print.webp'
 import Sticker from '../stickers/Sticker.jsx'
 import CvButton from './CvButton.jsx'
+import Slot from './Slot.jsx'
 
 // The photo is printed in dots. A round lens shows it in color: it follows the
 // mouse, and wanders over the picture by itself when there is no mouse on it.
@@ -59,19 +60,22 @@ function Portrait() {
   )
 }
 
+const Letters = ({ text, from = 0 }) => (
+  <span className="letters" aria-hidden="true">
+    {[...text].map((c, i) => <i key={i} style={{ '--i': i + from }}>{c === ' ' ? '\u00a0' : c}</i>)}
+  </span>
+)
+
 export default function Hero() {
   const [first, ...rest] = me.name.split(' ')
   return (
     <section id="top" className="hero" data-scene="hero">
-      <Portrait />
-      <div className="wrap">
-        <h1 aria-label={me.name}>
-          {[first, rest.join(' ')].map((row, n) => (
-            <span key={row} aria-hidden="true">
-              {[...row].map((c, i) => <i key={i} style={{ '--i': i + n * 4 }}>{c === ' ' ? '\u00a0' : c}</i>)}
-            </span>
-          ))}
-        </h1>
+      <h1 aria-label={me.name}>
+        <Letters text={first} />
+        <Slot />
+        <Letters text={rest.join(' ')} from={4} />
+      </h1>
+      <div className="intro-text">
         <p className="lead">{me.title}</p>
         <p className="meta">{me.location}. {me.goal}.</p>
         <div className="actions">
@@ -80,9 +84,9 @@ export default function Hero() {
           <CvButton />
         </div>
       </div>
+      <Portrait />
       <Sticker id="hire" drag className="h1" />
       <Sticker id="pad" drag className="h2" />
-      <Sticker id="python" drag className="h3" />
     </section>
   )
 }
