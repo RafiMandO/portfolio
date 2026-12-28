@@ -96,7 +96,12 @@ button { cursor: pointer; }
 .words p { font-size: clamp(26px, min(3.15vw, 6svh), 62px); font-weight: 500; line-height: 1.13; letter-spacing: -.03em; }
 .poster { position: absolute; inset: 0; overflow: hidden; background: var(--button); clip-path: inset(calc((1 - var(--z)) * 76px) calc((1 - var(--z)) * var(--gutter)) calc((1 - var(--z)) * 32px) calc((1 - var(--z)) * 61vw) round calc((1 - var(--z)) * 14px)); }
 .poster p { position: absolute; left: var(--gutter); bottom: 32px; width: 5.6em; opacity: clamp(0, var(--z) * 5 - .3, 1); font: 900 min(11.4vw, 24svh)/.84 var(--display); font-stretch: 66%; letter-spacing: -.01em; text-transform: uppercase; }
-.poster img { position: absolute; right: 0; bottom: 0; height: min(94%, 62vw); width: auto; max-width: none; transform: translate(calc((1 - var(--z)) * 6%), calc((1 - var(--z)) * 0%)) scale(calc(1 + var(--z) * .06)); transform-origin: 100% 100%; }
+.portrait { position: absolute; right: 0; bottom: -2px; height: min(94%, 62vw); aspect-ratio: 1056 / 1227; transform: translateX(calc((1 - var(--z)) * -1 * var(--gutter))) scale(calc(1 + var(--z) * .06)); transform-origin: 100% 100%; --lx: 68%; --ly: 22%; --lr: 0px; }
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
+/* The photo is printed in dots, and a round lens shows it in color. */
+.portrait[data-lens] .color { mask: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 calc(100% - 1px), transparent); -webkit-mask: radial-gradient(circle var(--lr) at var(--lx) var(--ly), #000 calc(100% - 1px), transparent); }
+.portrait > i { position: absolute; left: 0; top: 0; width: calc(2 * var(--lr)); aspect-ratio: 1; border-radius: 50%; border: 3px solid var(--paper); transform: translate(calc(var(--lx) - 50%), calc(var(--ly) - 50%)); }
+.portrait:not([data-lens]) > i { display: none; }
 
 /* Skills: rows that flood violet */
 .skills { padding-block: 84px 30px; background: #000; }
@@ -242,9 +247,9 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
   .corner { align-self: end; }
   .about { height: auto; }
   .stage { position: relative; height: auto; min-height: 0; display: flex; flex-direction: column-reverse; }
-  .poster { position: relative; inset: auto; height: min(158vw, 92svh); clip-path: none; }
-  .poster p { top: 26px; bottom: auto; opacity: 1; font-size: min(17.6vw, 12svh); }
-  .poster img { height: auto; width: min(96%, 72svh); transform: none; }
+  .poster { position: relative; inset: auto; height: min(172vw, 92svh); clip-path: none; }
+  .poster p { top: 68px; bottom: auto; opacity: 1; font-size: min(17.6vw, 12svh); }
+  .portrait { height: auto; width: min(96%, 72svh); transform: none; }
   .words { position: static; display: block; width: auto; padding: 60px var(--gutter) 20px; }
   .words h2 { margin-bottom: 14px; }
   .skills { padding-block: 50px 20px; }

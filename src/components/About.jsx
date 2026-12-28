@@ -1,6 +1,6 @@
-import photo from '../assets/me.webp'
 import { about, me } from '../content.js'
 import { usePinned } from '../usePinned.js'
+import Portrait from './Portrait.jsx'
 
 // The violet poster first fills the screen. Scrolling closes it into a frame,
 // and the text about me appears next to it.
@@ -15,7 +15,7 @@ export default function About() {
         </div>
         <div className="poster">
           <p aria-hidden="true">{me.goal}</p>
-          <img src={photo} width="1056" height="1227" alt={`${me.name} holding a game controller`} />
+          <Portrait />
         </div>
       </div>
     </section>

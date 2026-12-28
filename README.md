@@ -44,7 +44,7 @@ All the text and links are in `src/content.js`.
 | Remove a project's small preview | Set `demo: ''` |
 | Add a project | Copy one block in `projects.list` |
 | Change skills, education or links | Edit those lists |
-| Change my photo | Replace `src/assets/me.webp` (1056 x 1227, background cut out) |
+| Change my photo | Replace `src/assets/me-color.webp` and `me-print.webp` (both 1056 x 1227, background cut out, same position in both) |
 | Change the 3D signs or where they float | Edit `src/scene/shapes.js` and `src/scene/balloons.js` |
 | Change the big sentence | Edit `about` |
 | Change colors | Top of `src/styles.css`. The 3D colors are in `src/scene/balloons.js` |
