@@ -43,6 +43,7 @@ All the text and links are in `src/content.js`.
 | Mark a project as finished | Change `status`, and fill in `repo` and `live`. The buttons appear on their own. |
 | Remove a project's small preview | Set `demo: ''` |
 | Change the first, finished project | Edit `featured`; its pictures are in `src/assets/cafe/` |
+| Change the badges, terminal or aim game | Edit `badges`, `terminal` and `win.game` |
 | Add a project | Copy one block in `projects.list` |
 | Change skills, education or links | Edit those lists |
 | Change my photo | Replace `src/assets/me-color.webp` and `me-print.webp` (both 1056 x 1227, background cut out, same position in both) |

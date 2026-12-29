@@ -111,6 +111,39 @@ export const win = {
   name: 'Ahsan Al Rafi',
   next: 'Next time',
   post: 'https://www.instagram.com/p/DcY1g8UlIDP/',
+
+  // The aim game on the podium: hit all the shots faster than the limit (in seconds) to win.
+  game: {
+    shots: 10,
+    limit: 8,
+    button: 'Play for first place',
+    rule: 'Hit 10 targets in under 8 seconds. The clock starts on your first hit.',
+    won: 'First place is yours.',
+    lost: 'Still 2nd, like me. Beat 8 seconds to take first.',
+    you: 'You',
+  },
+}
+
+// Badges unlock while people explore. The ids are used by the code, the words are free to change.
+export const badges = {
+  intro: 'Explore the site to unlock all six.',
+  doneTitle: 'All six unlocked',
+  doneText: 'You have seen everything here. Now come and say hello.',
+  list: [
+    { id: 'cv', name: 'Did the homework', hint: 'Open the CV', done: 'You opened the CV' },
+    { id: 'screens', name: 'Behind the counter', hint: 'Look at all three screens of the cafe app', done: 'You saw all three cafe screens' },
+    { id: 'terminal', name: 'Command line', hint: 'Run a command in the terminal', done: 'You ran a command' },
+    { id: 'aim', name: 'On the podium', hint: 'Finish the aim game', done: 'You finished the aim game' },
+    { id: 'first', name: 'Top step', hint: 'Win the aim game', done: 'You took first place' },
+    { id: 'end', name: 'Last line', hint: 'Reach the bottom of the page', done: 'You reached the bottom' },
+  ],
+}
+
+export const terminal = {
+  title: 'Terminal',
+  hello: 'Hi. Type help to see what I understand, or press a command below.',
+  hire: ['Permission granted.', 'Good choice.'],
+  quick: ['help', 'projects', 'skills', 'hire'],
 }
 
 export const contact = {

@@ -91,6 +91,20 @@ export function createBalloons(canvas) {
     pointer.x = (e.clientX / width) * 2 - 1
     pointer.y = 1 - (e.clientY / height) * 2
   }
+  // A press near a balloon kicks it away and makes it spin.
+  const onPress = (e) => {
+    onPointer(e)
+    const aspect = width / height
+    for (const o of items) {
+      const dx = (o.x + o.px - pointer.x) * aspect
+      const dy = o.y + o.py - pointer.y
+      const d = Math.hypot(dx, dy) || 1
+      if (d > 0.36) continue
+      o.vx += ((dx / d) * 2.4) / aspect
+      o.vy += (dy / d) * 2.4
+      o.spin += 5
+    }
+  }
   const onLeave = () => { pointer.x = 9 }
 
   function render(dt, settle) {
@@ -167,6 +181,7 @@ export function createBalloons(canvas) {
   watch.observe(document.body)
   watch.observe(canvas)
   addEventListener('pointermove', onPointer, { passive: true })
+  addEventListener('pointerdown', onPress, { passive: true })
   document.documentElement.addEventListener('pointerleave', onLeave)
   addEventListener('scroll', onScroll, { passive: true })
   document.addEventListener('visibilitychange', start)
@@ -177,6 +192,7 @@ export function createBalloons(canvas) {
       renderer.setAnimationLoop(null)
       watch.disconnect()
       removeEventListener('pointermove', onPointer)
+      removeEventListener('pointerdown', onPress)
       document.documentElement.removeEventListener('pointerleave', onLeave)
       removeEventListener('scroll', onScroll)
       document.removeEventListener('visibilitychange', start)

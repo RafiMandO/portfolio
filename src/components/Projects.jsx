@@ -1,8 +1,9 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
 import { featured, projects } from '../content.js'
 import Expenses from '../demos/Expenses.jsx'
 import Library from '../demos/Library.jsx'
 import Seats from '../demos/Seats.jsx'
+import { earn } from '../badges.js'
 import { useProgress } from '../useProgress.js'
 import Rise from './Rise.jsx'
 import SpreadWord from './SpreadWord.jsx'
@@ -24,6 +25,11 @@ function Links({ project }) {
 function Featured() {
   const panel = useProgress(1, 1.2)
   const [open, setOpen] = useState(0)
+  const seen = useRef(new Set([0]))
+  const show = (i) => {
+    setOpen(i)
+    if (seen.current.add(i).size === featured.screens.length) earn('screens')
+  }
   return (
     <article className="featured">
       <div className="info">
@@ -42,7 +48,7 @@ function Featured() {
         <div className="panel">
           <div className="tabs" role="group" aria-label="Choose a screen">
             {featured.screens.map((x, i) => (
-              <button key={x.tab} type="button" aria-pressed={i === open} onClick={() => setOpen(i)}>{x.tab}</button>
+              <button key={x.tab} type="button" aria-pressed={i === open} onClick={() => show(i)}>{x.tab}</button>
             ))}
           </div>
           <div className="shots">

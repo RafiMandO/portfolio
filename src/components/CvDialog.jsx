@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { me } from '../content.js'
+import { earn } from '../badges.js'
 
 // Shows the CV on the page. It uses pictures of the pages because phones do not show a PDF inside a page.
 export default function CvDialog({ open, onClose }) {
@@ -10,6 +11,7 @@ export default function CvDialog({ open, onClose }) {
     if (!open) return box.current.close()
     box.current.showModal()
     pages.current.scrollTop = 0
+    earn('cv')
   }, [open])
 
   return (

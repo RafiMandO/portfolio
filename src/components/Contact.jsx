@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contact, me, socials } from '../content.js'
+import { earn } from '../badges.js'
 import { useProgress } from '../useProgress.js'
 import Wordmark from './Wordmark.jsx'
 import ContactForm from './ContactForm.jsx'
@@ -13,6 +14,14 @@ export default function Contact() {
   const end = useProgress(1, 0.96)
   const [note, setNote] = useState('')
   const [asking, setAsking] = useState(false)
+
+  const foot = useRef(null)
+
+  useEffect(() => {
+    const seen = new IntersectionObserver(([e]) => e.isIntersecting && earn('end'))
+    seen.observe(foot.current)
+    return () => seen.disconnect()
+  }, [])
 
   async function copy() {
     try {
@@ -54,7 +63,7 @@ export default function Contact() {
           <Wordmark>{contact.big}</Wordmark>
         </div>
         <EmailDialog open={asking} onClose={() => setAsking(false)} />
-        <footer>
+        <footer ref={foot}>
           <p>{me.name}, {me.location}</p>
           <a href="#top">Back to top</a>
         </footer>
