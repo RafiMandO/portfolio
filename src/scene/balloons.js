@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import { buildSign, studio } from './shapes.js'
 
-const { clamp, lerp, smoothstep } = THREE.MathUtils
+const { clamp, smoothstep } = THREE.MathUtils
 
 // name, foil, thickness, resting turn
 const parts = [
@@ -15,25 +15,15 @@ const parts = [
   ['slash', 'silver', 0.34, [0.2, -0.4, 0.1]],
 ]
 
-// Where each part floats in each section: x and y from -1 to 1 over the screen, then size.
-const away = [[-1.5, 0.5, 0.5], [1.5, 0.5, 0.5], [1.5, -0.4, 0.5], [-1.5, -0.5, 0.5], [1.4, 1.4, 0.5], [-1.4, 1.4, 0.5], [-1.5, 0, 0.5], [1.5, 0, 0.5]]
+// Where each part floats in the two places that have balloons: x and y from -1 to 1 over
+// the screen, then size. They scroll with the page, so they never drift over the text.
 const wide = {
   hero: [[0.16, 0.42, 0.94], [0.8, 0.26, 0.92], [0.48, 0.3, 0.92], [0.03, -0.06, 0.6], [0.46, 0.78, 0.44], [0.62, -0.1, 0.42], [-0.2, 0.02, 0.48], [0.66, 0.78, 0.4]],
-  about: away,
-  skills: away,
-  projects: away,
-  education: [[0.42, 0.48, 0.74], [0.88, 0.46, 0.74], [0.65, 0.5, 0.72], [1.5, -0.5, 0.5], [0.2, 0.72, 0.42], [-0.12, 0.66, 0.38], [-1.5, 0, 0.5], [-0.46, 0.7, 0.36]],
-  gaming: away,
-  contact: [away[0], away[1], away[2], away[3], [-0.09, 0.2, 0.4], away[5], away[6], away[7]],
+  education: [[0.4, 0.5, 0.62], [0.84, 0.48, 0.62], [0.62, 0.5, 0.6], [0.2, 0.62, 0.36], [-0.88, 0.7, 0.36], [-0.44, 0.72, 0.34], [-0.66, 0.58, 0.34], [-0.14, 0.62, 0.34]],
 }
 const tall = {
-  hero: [[-0.55, -0.26, 0.86], [0.62, -0.14, 0.9], [0.04, -0.3, 0.86], [-0.7, -0.56, 0.42], [0.78, 0.2, 0.42], [0.66, -0.6, 0.5], [-0.1, -0.62, 0.46], [0.34, 0.08, 0.4]],
-  about: away,
-  skills: away,
-  projects: away,
-  education: [[-0.62, 0.5, 0.62], [0.68, 0.42, 0.64], [0.04, 0.46, 0.66], [1.6, -0.5, 0.5], [-0.2, 0.78, 0.36], [0.42, 0.74, 0.36], [-1.6, 0, 0.5], [1.6, 0.5, 0.5]],
-  gaming: away,
-  contact: away,
+  hero: [[-0.55, -0.36, 0.82], [0.62, -0.2, 0.86], [0.04, -0.34, 0.82], [-0.74, -0.66, 0.38], [0.78, 0.2, 0.42], [0.66, -0.6, 0.5], [-0.1, -0.62, 0.46], [0.34, 0.08, 0.4]],
+  education: [[-0.62, 0.66, 0.6], [0.66, 0.66, 0.6], [0.02, 0.66, 0.6], [-0.32, 0.46, 0.3], [-0.34, 0.86, 0.32], [0.36, 0.86, 0.32], [0.34, 0.46, 0.3], [0.9, 0.42, 0.3]],
 }
 
 export function createBalloons(canvas) {
@@ -55,7 +45,7 @@ export function createBalloons(canvas) {
     return { mesh, turn, i, x: 0, y: 0, s: 0, px: 0, py: 0, vx: 0, vy: 0, spin: 0 }
   })
 
-  let stops = []
+  let school = Infinity // where the education section starts on the page
   let width = 1
   let height = 1
   let time = 0
@@ -63,27 +53,17 @@ export function createBalloons(canvas) {
   let shown = true
 
   function measure() {
-    stops = [...document.querySelectorAll('[data-scene]')].map((el) => {
-      const r = el.getBoundingClientRect()
-      const top = r.top + scrollY
-      const spare = Math.max(0, r.height - height)
-      // Balloons are in place before their section has fully arrived.
-      const early = top > 0 && el.dataset.scene !== 'about' ? height * 0.4 : 0
-      return { name: el.dataset.scene, from: top - early, to: top + Math.max(0, spare - height * 0.3) }
-    })
+    const el = document.querySelector('[data-scene="education"]')
+    if (el) school = el.getBoundingClientRect().top + scrollY
   }
 
-  // Blends the places of the two sections around the current scroll position.
+  // The places for the current scroll position, and how far the page has carried them.
   function places() {
     const set = width < height ? tall : wide
     const y = scrollY
-    let i = 0
-    while (i < stops.length - 1 && y >= stops[i + 1].from) i++
-    const a = set[stops[i]?.name] || set.hero
-    const next = stops[i + 1]
-    if (!next || y <= stops[i].to) return a.map((p) => [...p])
-    const t = smoothstep((y - stops[i].to) / Math.max(1, next.from - stops[i].to), 0, 1)
-    return a.map((p, n) => p.map((v, k) => lerp(v, set[next.name][n][k], t)))
+    if (y < school - height * 1.2) return { goal: set.hero, lift: (y / height) * 2, grow: 1 }
+    // At education they inflate while the section scrolls in.
+    return { goal: set.education, lift: ((y - school) / height) * 2, grow: smoothstep(y, school - height * 0.95, school - height * 0.45) }
   }
 
   const pointer = { x: 9, y: 9 }
@@ -110,14 +90,13 @@ export function createBalloons(canvas) {
   function render(dt, settle) {
     const aspect = width / height
     const size = half * 0.31 * clamp(aspect, 0.55, 1.15)
-    const goal = places()
-    const ease = settle ? 1 : 1 - Math.exp(-dt * 5)
+    const { goal, lift, grow } = places()
     let any = false
     for (const o of items) {
       const [x, y, s] = goal[o.i]
-      o.x += (x - o.x) * ease
-      o.y += (y - o.y) * ease
-      o.s += (s - o.s) * ease
+      o.x = x
+      o.y = y + lift
+      o.s = s * grow
       // The mouse pushes the balloons away and they float back.
       if (!settle) {
         const dx = (o.x + o.px - pointer.x) * aspect
@@ -133,7 +112,7 @@ export function createBalloons(canvas) {
       const bob = still.matches ? 0 : 1
       const wx = (o.x + o.px) * half * aspect
       const wy = (o.y + o.py + Math.sin(time * 0.7 + o.i * 1.9) * 0.022 * bob) * half
-      o.mesh.visible = Math.abs(o.x) < 1.38
+      o.mesh.visible = grow > 0.01 && Math.abs(o.y) < 1.7
       any ||= o.mesh.visible
       o.mesh.position.set(wx, wy, Math.sin(o.i * 2.3) * 0.9)
       o.mesh.scale.setScalar(o.s * size)

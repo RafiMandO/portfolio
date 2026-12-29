@@ -14,6 +14,7 @@ export default function SpreadWord({ children: word }) {
     const draw = () => {
       asked = 0
       const r = section.getBoundingClientRect()
+      bar.parentElement.dataset.stuck = r.top < 0
       const p = Math.min(1, Math.max(0, -r.top / Math.max(1, r.height - innerHeight)))
       letters.forEach((el, i) => {
         const wait = (letters.length - 1 - i) / (letters.length - 1)

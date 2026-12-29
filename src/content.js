@@ -6,7 +6,8 @@ export const me = {
   title: 'CSE undergrad who builds software',
   location: 'Dhaka, Bangladesh',
   goal: 'Open to jobs and internships',
-  poster: 'Press start to hire me', // the big line next to the photo
+  poster: ['Game paused.', "Let's build."], // the big line next to the photo
+  posterButton: 'Work with me',
   email: 'ahsanalrafi.bd@gmail.com',
 
   // The CV button shows the page pictures in a pop-up. The PDF is for opening and downloading.
@@ -23,6 +24,14 @@ export const socials = [
 
 export const about =
   "I'm a CSE student at AIUB in Dhaka. I write Python and C# first, then C++, Java and PHP, with SQL databases behind them. This semester break I plan to build three projects: an expense tracker, a library manager and an event booking site."
+
+// Short facts above the text about me.
+export const facts = [
+  ['Based in', 'Dhaka'],
+  ['Studying', 'CSE at AIUB'],
+  ['Graduating', '2027'],
+  ['Open to', 'Jobs and internships'],
+]
 
 export const skills = {
   heading: 'What I work with',

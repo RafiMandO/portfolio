@@ -34,7 +34,8 @@ button { cursor: pointer; }
 .skip { position: fixed; z-index: 60; left: 12px; top: -80px; padding: 10px 16px; background: var(--button); }
 .skip:focus { top: 12px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-.backdrop { position: fixed; inset: 0; height: 100lvh; z-index: -1; background: #000; }
+main { position: relative; z-index: 1; }
+.backdrop { position: fixed; inset: 0; height: 100lvh; z-index: 0; }
 .backdrop canvas { width: 100%; height: 100%; transition: opacity .8s; }
 .backdrop canvas[data-ready='false'] { opacity: 0; }
 .rise { display: block; overflow: clip; padding-bottom: .14em; margin-bottom: -.14em; }
@@ -50,7 +51,10 @@ button { cursor: pointer; }
 
 /* Navigation: a name, a button and a menu over the whole screen */
 .nav { position: fixed; z-index: 20; inset: 0 0 auto; display: flex; align-items: center; justify-content: space-between; padding: 8px var(--gutter); pointer-events: none; }
-.nav > * { pointer-events: auto; }
+.nav > * { pointer-events: auto; transition: transform .45s var(--out); }
+.nav::before { content: ''; position: absolute; inset: 0 0 -26px; background: linear-gradient(#000 45%, #0000); opacity: 0; transition: opacity .3s; pointer-events: none; }
+[data-nav='back'] .nav::before { opacity: 1; }
+[data-nav='hidden'] .nav[data-open='false']:not(:focus-within) > :is(.brand, .tools) { transform: translateY(-70px); }
 .nav a { text-decoration: none; }
 .tools { display: flex; gap: 6px; }
 .brand, .menu, .tool { position: relative; z-index: 1; min-height: 44px; padding: 0 16px; border: 0; border-radius: 99px; background: #120b20; font-weight: 650; line-height: 44px; }
@@ -93,12 +97,29 @@ button { cursor: pointer; }
 @keyframes show { from { opacity: 0; } }
 
 /* About: the poster closes into a frame */
-.about { height: 190svh; background: #000; }
+.about { height: 190svh; }
 .stage { position: sticky; top: 0; height: 100svh; min-height: 520px; overflow: clip; }
-.words { position: absolute; left: var(--gutter); top: 72px; bottom: 32px; width: 55vw; display: flex; flex-direction: column; justify-content: space-between; }
+.words { transform: translateX(calc(var(--z) * -61vw)); position: absolute; left: var(--gutter); top: 72px; bottom: 32px; width: 55vw; display: flex; flex-direction: column; justify-content: space-between; }
 .words p { font-size: clamp(26px, min(3.15vw, 6svh), 62px); font-weight: 500; line-height: 1.13; letter-spacing: -.03em; }
-.poster { position: absolute; inset: 0; overflow: hidden; background: var(--button); clip-path: inset(calc((1 - var(--z)) * 76px) calc((1 - var(--z)) * var(--gutter)) calc((1 - var(--z)) * 32px) calc((1 - var(--z)) * 61vw) round calc((1 - var(--z)) * 14px)); }
-.poster p { position: absolute; left: var(--gutter); bottom: 32px; width: 4.1em; opacity: clamp(0, var(--z) * 5 - .3, 1); font: 900 min(14.6vw, 27svh)/.84 var(--display); font-stretch: 66%; letter-spacing: -.01em; text-transform: uppercase; }
+/* Not fully opaque on purpose: Chrome otherwise hides part of the 3D signs behind the sticky poster. */
+.poster { position: absolute; inset: 0; overflow: hidden; background: rgb(76 31 168 / .99); clip-path: inset(calc((1 - var(--z)) * 76px) calc((1 - var(--z)) * var(--gutter)) calc((1 - var(--z)) * 32px) calc((1 - var(--z)) * 61vw) round calc((1 - var(--z)) * 14px)); }
+.words dl { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 10px 24px; padding-block: 16px; border-block: 1px solid #4b4260; }
+.words dt { color: var(--soft); font-size: 16px; }
+.words dd { font-size: clamp(17px, 1.45vw, 26px); font-weight: 600; line-height: 1.25; letter-spacing: -.01em; }
+/* The line leaves before the edge of the poster can reach it. */
+.line { position: absolute; left: var(--gutter); bottom: 32px; opacity: clamp(0, (var(--z) - .8) * 5.5, 1); transform: translateX(calc((1 - var(--z)) * 61vw)); }
+.line p { font: 900 min(11.4vw, 21svh)/.86 var(--display); font-stretch: 66%; letter-spacing: -.01em; text-transform: uppercase; }
+.line p span { display: block; width: min-content; }
+.line .btn { margin-top: 26px; }
+/* Rows of tool names drift behind the photo. */
+.wall { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: space-between; color: #5d2bc0; }
+.wall > div { display: flex; width: max-content; }
+.wall span { display: flex; flex: none; }
+.wall b { flex: none; padding-right: .3em; font: 900 21svh/.98 var(--display); font-stretch: 66%; text-transform: uppercase; white-space: nowrap; }
+@media (prefers-reduced-motion: no-preference) {
+  .wall > div { animation: run 90s linear infinite; }
+  .wall > div:nth-child(even) { animation-direction: reverse; }
+}
 .portrait { position: absolute; right: 0; bottom: -2px; height: min(94%, 62vw); aspect-ratio: 1056 / 1227; transform: translateX(calc((1 - var(--z)) * -1 * var(--gutter))) scale(calc(1 + var(--z) * .06)); transform-origin: 100% 100%; --lx: 68%; --ly: 22%; --lr: 0px; }
 .portrait img { position: absolute; inset: 0; width: 100%; height: 100%; }
 /* The photo is printed in dots, and a round lens shows it in color. */
@@ -107,7 +128,7 @@ button { cursor: pointer; }
 .portrait:not([data-lens]) > i { display: none; }
 
 /* Skills: rows that flood violet */
-.skills { padding-block: 84px 30px; background: #000; }
+.skills { padding-block: 84px 30px; }
 .rows-big { margin-top: 44px; border-bottom: 1px solid var(--line); }
 .rows-big li { position: relative; border-top: 1px solid var(--line); overflow: clip; }
 .rows-big .wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 6px 30px; min-height: clamp(96px, 16svh, 170px); padding-block: 18px; }
@@ -125,12 +146,13 @@ button { cursor: pointer; }
 @keyframes run { to { transform: translateX(-50%); } }
 
 /* Projects: text on one side, a preview that grows on the other */
-.projects { padding-block: 0 40px; background: #000; }
-.spread { position: sticky; z-index: 3; top: 0; margin-bottom: 26px; padding: 60px var(--gutter) 8px; background: #000; }
+.projects { padding-block: 0 40px; }
+.spread { position: sticky; z-index: 3; top: 0; margin-bottom: 14px; padding: 60px var(--gutter) 24px; background: linear-gradient(#000 calc(100% - 22px), #0000); transition: transform .45s var(--out); pointer-events: none; }
+[data-nav='hidden'] .spread[data-stuck='true'] { transform: translateY(-46px); }
 .spread > div { display: flex; font: 900 30px/1 var(--display); font-stretch: 72%; text-transform: uppercase; }
 .head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 14px 48px; margin-bottom: 40px; }
 .head p { max-width: 46ch; color: var(--soft); }
-.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: end; gap: clamp(26px, 4vw, 80px); padding-block: 22px; --panel: #4c1fa8; }
+.project { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: end; gap: clamp(26px, 4vw, 80px); padding-block: 36px; --panel: #4c1fa8; }
 .project:nth-of-type(2) { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); --panel: #8a5cf0; }
 .project:nth-of-type(3) { --panel: #351577; }
 .project h3 { font-size: clamp(36px, 4.4vw, 80px); margin: 10px 0 18px; }
@@ -138,7 +160,7 @@ button { cursor: pointer; }
 .project .status { color: #b79bf7; font-weight: 600; }
 .info ul { margin-top: 16px; color: var(--soft); }
 .info .stack { margin-top: 20px; font-weight: 650; }
-.panel { padding: clamp(16px, 5.4vw, 100px); border-radius: 10px; background: var(--panel); transform: scale(calc(.3 + .7 * var(--p, 1))); transform-origin: 100% 0; }
+.panel { padding: clamp(16px, 5.4vw, 100px); border-radius: 10px; background: var(--panel); transform: scale(calc(.6 + .4 * var(--p, 1))); transform-origin: 100% 0; }
 .project:nth-of-type(2) .panel { transform-origin: 0 0; }
 @media (min-width: 1001px) { .project:nth-of-type(2) .info { order: 2; } }
 
@@ -199,7 +221,7 @@ button { cursor: pointer; }
 .education { padding-block: 36svh 40px; }
 .education h2 { font-size: clamp(48px, 9.4vw, 180px); }
 .education dl { margin-top: 28px; border-bottom: 1px solid #4b4260; }
-.education dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); align-items: baseline; gap: 4px 30px; padding-block: 15px; border-top: 1px solid #4b4260; background: #000; }
+.education dl div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr); align-items: baseline; gap: 4px 30px; padding-block: 15px; border-top: 1px solid #4b4260; }
 .education dt { color: var(--soft); }
 .education dd { font-size: clamp(20px, 2vw, 32px); font-weight: 500; letter-spacing: -.02em; line-height: 1.2; }
 
@@ -237,7 +259,7 @@ button { cursor: pointer; }
 .quick button:hover { background: var(--button); }
 
 /* Gaming: a podium that rises, with the second step lit */
-.win { padding-block: 60px 0; background: #000; }
+.win { padding-block: 60px 0; }
 .win h2 { font: 900 16.4vw/.8 var(--display); font-stretch: 68%; letter-spacing: -.02em; text-transform: uppercase; }
 .told { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 5fr) auto; align-items: end; gap: 24px clamp(26px, 4vw, 80px); margin-top: 34px; }
 .told p { max-width: 26em; font-size: clamp(20px, 1.7vw, 28px); font-weight: 500; line-height: 1.25; }
@@ -334,10 +356,15 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 
   .about { height: auto; }
   .stage { position: relative; height: auto; min-height: 0; display: flex; flex-direction: column-reverse; }
   .poster { position: relative; inset: auto; height: min(172vw, 92svh); clip-path: none; }
-  .poster p { top: 68px; bottom: auto; opacity: 1; width: 5.2em; font-size: min(17.6vw, 13svh); }
-  .portrait { height: auto; width: min(96%, 72svh); transform: none; }
-  .words { position: static; display: block; width: auto; padding: 60px var(--gutter) 20px; }
-  .words h2 { margin-bottom: 14px; }
+  .line { top: 68px; bottom: auto; opacity: 1; transform: none; }
+  .line p { font-size: min(17.6vw, 11.5svh); }
+  .line p span { width: auto; }
+  .line .btn { margin-top: 16px; }
+  .wall b { font-size: 12svh; }
+  .wall > div:nth-child(n + 6) { display: none; }
+  .portrait { height: auto; width: min(90%, 66svh); transform: none; }
+  .words { transform: none; position: static; display: block; width: auto; padding: 60px var(--gutter) 20px; }
+  .words dl { grid-template-columns: repeat(2, auto); justify-content: start; gap: 12px 40px; margin-block: 16px 20px; }
   .skills { padding-block: 50px 20px; }
   .panel { transform: scale(calc(.72 + .28 * var(--p, 1))); }
   .education { padding-block: 36svh 30px; }

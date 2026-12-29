@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { win } from '../content.js'
 import { earn } from '../badges.js'
+import { goTo } from '../smooth.js'
 import { useProgress } from '../useProgress.js'
 import Rise from './Rise.jsx'
 
@@ -48,7 +49,7 @@ export default function Win() {
     setClock(0)
     setResult(null)
     setGame({ on: true, hits: 0, at: spot() })
-    stage.current.scrollIntoView({ block: 'end' })
+    goTo(stage.current, 'end')
   }
 
   function hit(e) {

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { about, contact, education, featured, me, projects, skills, socials, terminal, win } from '../content.js'
 import { earn } from '../badges.js'
 import { mailLink } from '../mail.js'
+import { goTo } from '../smooth.js'
 
 const places = ['about', 'skills', 'projects', 'education', 'gaming', 'contact']
 
@@ -56,7 +57,7 @@ export default function Terminal() {
     if (first === 'go' && places.includes(target)) {
       earn('terminal')
       box.current.close()
-      document.getElementById(target).scrollIntoView()
+      goTo(document.getElementById(target))
       return
     }
     let answer

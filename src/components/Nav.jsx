@@ -26,6 +26,23 @@ export default function Nav() {
     return () => seen.disconnect()
   }, [])
 
+  // Out of the way while reading down, back as soon as the page moves up.
+  useEffect(() => {
+    const root = document.documentElement
+    let before = scrollY
+    const onScroll = () => {
+      const y = scrollY
+      if (y < 12) root.dataset.nav = 'top'
+      else if (y > before + 4) root.dataset.nav = 'hidden'
+      else if (y < before - 4) root.dataset.nav = 'back'
+      else return
+      before = y
+    }
+    onScroll()
+    addEventListener('scroll', onScroll, { passive: true })
+    return () => removeEventListener('scroll', onScroll)
+  }, [])
+
   useEffect(() => {
     document.documentElement.classList.toggle('locked', open)
     if (!open) return
